@@ -1,0 +1,10 @@
+primero que nada nos genera 126 random bytes pero desp eso se re cae pq a lo que nos genera le key
+el coso le hace modulo 255 lo cual solo nos deja 255 posibilidades, tipo ese &0xFF fuerza a que sus 
+bits esten en el rango 0-255 por eso es equivalente a hacer mod
+
+ahi esta la vulnerabilidad por lo que simplemente podemos probar las 255 keys posibles 
+ademas como tenemos el hex lo pasamos a bytes y simplemente imitamos el procedimiento que tiene ks 
+como el xor es inversible se puede usar exactamente la misma funcion steplfsr sobre el la key que vamos probando
+asi que es hacer exactamente lo mismo pero probando keys
+
+picoCTF{l1n3ar_f33dback_sh1ft_r3g}
