@@ -1,0 +1,66 @@
+este parecia un analisis de disco como cualqueir otro pero 
+
+fls -o a las cosas interesantes nos devuelve que es ilegible y esta casi en el valor maximo asi que, no se esto es Forense pero orientado a malware
+asi que este es el primer challenge de este tipo que hago asi que tuve que buscar mucho en google
+
+primero ejecutamos
+
+fls (o mactime-gather) extrae los metadatos y crea un cuerpo de datos (bodyfile):
+
+fls -m / -r partition4.img > body.txt
+
+mactime procesa ese archivo y genera la línea de tiempo legible y ordenada cronológicamente:
+
+mactime -b body.txt -d > timeline.csv
+
+istat es el comando que vamos a usar ahora, y muesra los metadatos detallados de un archivo o directorio especifico a partir de su numero de estructura
+
+se usa con -o tamb
+
+ademas cuando revisamos el csv vemos que hay un timestam viejisimo asi que asumo es es nuestro objetivo??
+
+Tue Jan 01 1985 13:00:00,41,macb,r/rrw-r--r--,0,0,4945,"/bin/bcab"
+
+hacemos 
+
+istat partition4.img 4945  
+
+nos da
+
+inode: 4945
+Allocated
+Group: 2
+Generation Id: 1168698141
+uid / gid: 0 / 0
+mode: rrw-r--r--
+Flags: Extents, 
+size: 41
+num of links: 1
+
+Inode Times:
+Accessed:       1985-01-01 13:00:00.150000000 (-04)
+File Modified:  1985-01-01 13:00:00.150000000 (-04)
+Inode Modified: 1985-01-01 13:00:00.150000000 (-04)
+File Created:   1985-01-01 13:00:00.150000000 (-04)
+
+Direct Blocks:
+155654
+
+vemos que 4945 es n innodo hacemos icat
+
+icat partition4.img 4945
+
+NzFtMzExbjNfMHU3MTEzcl9oM3JfNDNhMmU3YWYK
+
+esta en base64 hacemos 
+
+echo "NzFtMzExbjNfMHU3MTEzcl9oM3JfNDNhMmU3YWYK" | base64 -d
+71m311n3_0u7113r_h3r_43a2e7af
+
+y esa es la flag solo hay que encerrarla en picoCTF{}
+
+Otra sol es hacer blkcat sobre los bloques directos hacer icat ahi da error, cuando icat da error blkcat suele ser nuestra solucion
+
+blkcat lo usamos como 
+
+blkcat partition4.img 155654

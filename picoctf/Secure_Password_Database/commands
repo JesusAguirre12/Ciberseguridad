@@ -1,0 +1,70 @@
+primero a ver intentemos abrirlo con ghidra
+
+a ver hay algunas variables que hay que tener en cuenta primero al abrirlo con ghidra y revisar un poco el main para lograr abrir la flag tenemos que hacer que
+
+local_f8 sea igual que local_100
+y local_f8 es local_e5 convertido en secret?? hay muchas cosas aca pero conviene analizarlo con calma
+
+local_e5 es un undefined de 13 bytes de tamaño y para make_secret se pasa local_10 que es...
+
+okey sabes que no creo que haya que hacer esto dejame pensar un poco mas, en caso de que si entonces seguimos con el desarrollo anterior
+porque me parece que lo que hay que hacer es intentar saltar a donde se invoca a la flag asi que veamoslo con objdump mejor 
+
+a ver primero demonos cuenta que queremos saber local_e5 o local_110 que es equivalente, que es lo que queremos y es lo que se pasa por make_secret que podemos facilmente encontrar
+entonces lo unico que hacemos es ingresar algo corto y luego mandarle como si ingresasemos 89 caracteres, asi nos revela lo que hay en local_110 imprimiendo todos esos bytes
+
+local_110 es esto
+
+local_110 = calloc(0x5a, 1); // Memoria en el HEAP
+
+// Decodifica el secreto directamente DENTRO del Heap (offset 60 = 0x3c)
+for (local_118 = 0; local_118 < 0xd; local_118 = local_118 + 1) {
+    local_110[local_118 + 0x3c] = obf_bytes[local_118] ^ 0xaa;
+}
+
+ofc_bytes tiene los bytes obfuscados de local_e5, y local_110 contiene lo que se mete en el hash que es lo que se hace en make_secret con
+obf_bytes un re lio bld, pero analizando el codigo se ve, tenes que ver main y make_secret si no me crees aunque yo te resumo lo que veo
+
+disculpen que me trabe es que ghidra le pone nombres de mierda a todo asi que puede haber confusion den nombres
+disculpen las malas palabras
+
+lo que queremos como local_110 guarda mas cosas es practicamente tratar de no reescribir los bytes que se pasan al hash
+
+asi que ingresamos A que esun byte y pasamos 89 que creo era el tamaño de lo que se crea con calloc
+
+y obvio sabiendo esto queremos entrar en ese if
+
+aca vemos local_110 haciendo la estrategia que dije 
+OJO ESTO ES LO QUE SE PASA AL HASH no hemos desobfuscado nada
+105 85 98 104 56 49 33 106 42 104 110 33 -86
+
+se que es el contenido corresponde porque casualmente son 13 bytes consecutivos rodeados de ceros
+
+esto aca esta
+
+son exactamente 13 bytes
+
+local_100 convierte nuestro input a decimal y eso es lo que se compara con local_f8 asi que lo que hacemos simplemente es imitar make_secret
+corte si no se entendio es como que vos pasas
+
+ahora volviendo a local_110 me disculpo de vuelta por el enredo lo desobfuscamos para obtener el obfuscado y ahi desp a eso le aplicamos la funcion hash 
+
+volviendo a make_secret 
+
+void make_secret(long param_1)
+
+{
+  long local_10;
+  
+  for (local_10 = 0; obf_bytes[local_10] != '\0'; local_10 = local_10 + 1) {
+    *(byte *)(local_10 + param_1) = obf_bytes[local_10] ^ 0xaa;
+  }
+  *(undefined1 *)(param_1 + 0xc) = 0;
+  hash(param_1);
+  return;
+}
+
+ojito ahi que el ultimo byte lo elimina chabon perdi una hora por eso ahora si sigamos y les aseguro que ahora el script si esta bien
+por lo que se procesan solo 12
+
+en python revisar decoder.py

@@ -1,0 +1,11 @@
+primero EMPEZAMOS abriendo los dos archivos vemos que se hace con time.time() y nos imprime al rededor de que tiempo se hizo
+
+otra cosa es que en message.txt revisamos al rededor de timestamp 1770242615 con un margen de +-300
+
+asi que haciendo solo eso probamos todas esos posibles timestamps y obtenemos la key, ejecutar el decode.py y revisarlo
+
+los detalles de la implementacion es simplemente saber usar esas librerias pero la idea es esta, mi recomendacion es que lean y entiendan el codigo
+pero si se les ocurrio la idea esta perfecto y solo falta afinar la documentacion
+
+flag:
+picoCTF{sa3S_sEc9t_fbbd0fb7}
