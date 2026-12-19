@@ -1,46 +1,44 @@
-import socket
-import sys
-import time
+from pwn import remote
+r = remote("2048.challs.olicyber.it",10007)
+r.log_level='error'
 
-sys.set_int_max_str_digits(0)
-
-# Socket directo a nivel de OS
-s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-s.connect(("2048.challs.olicyber.it", 10007))
-
-# Mapeo directo para evitar el overhead de `.index()` o `if/elif`
-OPS = {
-    b"SOMMA": lambda a, b: a + b,
-    b"PRODOTTO": lambda a, b: a * b,
-    b"DIFFERENZA": lambda a, b: a - b,
-    b"POTENZA": lambda a, b: pow(a, b),
-    b"DIVISIONE_INTERA": lambda a, b: a // b,
-}
-
-# Descartar banner inicial de bienvenida
-s.recv(1024)
-
-start = time.time()
-
-for i in range(2048):
-    buf = b""
-    while buf.count(b" ") < 2:
-        chunk = s.recv(256)
-        if not chunk:
+def send(s):
+    r.send(s.encode())
+def sendl(s):
+    r.sendline(s.encode())
+def recvl():
+    return r.recvline().decode()
+def recv():
+    return r.recv().decode()
+    
+recvl()
+recvl()
+types=["SOMMA","PRODOTTO","DIFFERENZA","POTENZA","DIVISIONE_INTERA"]
+for i in range(2049):
+    s=recv()
+    if(i>=2047):
+        print(s)
+    if((i+1)%100==0):
+        print(i+1)
+    
+    j=0
+    for el in types:
+        if el in s:
+            nums=s[len(el)+1:len(s)-1:1]
+            a=int(nums[0:(nums.find(" ")+1):1])
+            b=int(nums[(nums.find(" ")):len(nums):1])
+            res=0
+            if(j==0):
+                res=a+b
+            elif j==1:
+                res=a*b
+            elif j==2:
+                res=a-b
+            elif j==3:
+                res=pow(a,b)
+            else:
+                res=a//b
+            sendl(str(res))
             break
-        buf += chunk
+        j+=1
 
-    # Parseo directo sobre bytes
-    partes = buf.strip().split()
-    op, a, b = partes[0], int(partes[1]), int(partes[2])
-
-    res = OPS[op](a, b)
-    s.sendall(str(res).encode() + b"\n")
-
-    if (i + 1) % 1 == 0:
-        print(f"Iteración {i + 1}/2048 - Tiempo: {time.time() - start:.2f}s")
-
-print(f"\n¡Completado en {time.time() - start:.2f}s!")
-print(s.recv(1024).decode())
-s.close()

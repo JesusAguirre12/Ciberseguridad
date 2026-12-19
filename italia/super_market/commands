@@ -1,0 +1,17 @@
+simplemente analizando la fuente del c nos damos cuenta que tiene una vulnerabilidad cuando le ingresamos numeros negativos 
+
+Benvenuto al super market!
+Saldo corrente: 10€
+
+(1) - Penna rossa: 1€
+(2) - Pasticciotto alla crema: 3€
+(3) - flag: 1000000€
+cosa vuoi comprare?
+> 4
+cosa vuoi comprare?
+> 3
+Quante ne vuoi comprare?
+> -1
+flag{n3gat1ve_am0unt_is_n0t_an_am0unt}
+
+

@@ -1,0 +1,16 @@
+ahora lo que queremos es sobreescribir el valor de local_14 asi que para eso ponemos algo enorme en local_38 ahora les digo cuantos caracteres exactamente
+
+lo que tenemos que hacer es sobreescribir local_14 usando local_38
+
+analicemos como esta distribuido el espacio
+
+32 4 1 
+
+literal al 37 es que se rompe pq primero esta 38, luego 18, luego 14
+
+asi que en local_38 es que tenemos que aprovechar para sobreescribir todo usando 37 caracteres
+
+asi que para local_18 ingresamos no se 1
+y luego en local_38 ingresamos 37 caracteres por ejemplo: 1111111111111111111111111111111111111
+
+una vez adentro hacemos cat flag

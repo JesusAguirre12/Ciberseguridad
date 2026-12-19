@@ -1,0 +1,4 @@
+import hashlib
+
+sha_bytes = b'\x94V\xdepq\n\x02H\x9cD\xf1\x04\xfb+\x00,\xc0\x8b\xf3\x1a'
+print(sha_bytes.hex())

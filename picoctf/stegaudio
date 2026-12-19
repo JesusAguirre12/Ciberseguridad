@@ -1,0 +1,4 @@
+ 2329  sudo apt install wavsteg
+ 2330  sudo apt install sonic-visualiser
+ 2331  sudo apt install audacity -y
+ 2332  sudo apt install stegseek -y

@@ -1,0 +1,16 @@
+este es el clasico bacon 
+
+A = 1
+b = 0 e imprimimos el caracter en esa posicion correspondiente
+
+pasamos este texto a cyberchef
+
+BBABA BABAB BBBBB BBAAB { ABABB BBAAA BBABB ABBBB BBABB _ BBBBB ABBBB BBABB _ BABAA ABAAB _ BBABB BBAAB BBAAB ABBBA }
+
+y nos devuelve
+
+FLAGWHEREAREMYEGGS
+
+La acomodamos
+
+flag{where_are_my_eggs}

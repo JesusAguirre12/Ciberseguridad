@@ -1,0 +1,29 @@
+primero que nada filtramos como http ordenamos por length las ultimas 5 vemos son imagenes, elegimos el formato raw 
+
+luego con dec.py las formateamos correctamente
+
+ah espera no encontramos nada de esa manera womp womp
+
+pero veamos otra cosa veamos la jerarquia, que vemos con estadisticas y luego jerarquia asi reducimos la busqueda a:
+
+mime_multipart
+
+es la unica cosa que hay, filtramos solo por eso y nos encontramos que el primer archivo dice ricetta asi que debe ser eso lo que buscamos
+
+asi que guardamos ese frame y usando el codigo de real.py conseguimos el zip y lo descomprimimos
+
+aunque al descomprimirlo con 
+
+7z x archivo.zip
+
+nos dice que necesita password y que esta protegido dayumm
+
+asi que hacemos la busqueda en la captura 
+
+tshark -r intercepted.pcap -Y 'tcp contains "password"' -T fields -e data | xxd -r -p
+tshark: Couldn't load plugin 'falco-events.so': /usr/lib/x86_64-linux-gnu/libgrpc++.so.1.51: undefined symbol: _ZN9grpc_core27GrpcRetryPushbackMsMetadata12ParseMementoENS_5SliceEN4absl7debian711FunctionRefIFvNS3_11string_viewERKS1_EEE
+Ciao Danny, ho dimenticato la password per la ricetta, mica me la puoi passare?Dannazione Rick, devi stare più attento, scrivila da qualche parte, la password è "qhcdpoktbjdsujbsrpjwr"
+
+ojitoo ahi esta la password que buscamos y ahora si cuando tratamos de descomprimirlo, ponemos esa contraseña y listo obtenemos lo que buscamos
+
+flag{l'1n6r3d13n73_536r370_è_am0r3..e_p4t4t3}

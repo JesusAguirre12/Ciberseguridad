@@ -1,0 +1,3 @@
+primero nos dice variables ocultas asi que hacemos objdump -s hidden_variable y vemos la flag en la seccion .data
+
+flag{unu53d_v4r5_4r3_5711_c0mp1l3d} 

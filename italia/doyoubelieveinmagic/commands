@@ -1,0 +1,35 @@
+intentamos hacer zsteg pero no se puede asi q vemos q el tipo de archivo 
+
+file chall.png
+
+nos devuelve data asi q veamos si esconde algo con
+
+binwalk chall.png
+
+okey lo que nos da no tiene senido asi q probablemente el nombre magic vaya mas con los magic bytes
+
+los magic bytes de un png son
+
+89 50 4e 47
+
+aunque notemos q cuando vemos xon 
+
+xxd chall.png | head -1 
+
+hay una secuencia 
+
+baaa aaaa aaaa aaad
+
+asi q eso es lo q tenemos q cambiar, no es muy dificil de concluir 
+
+y deberia ser
+
+8950 4e47 0d0a 1a0a
+
+asi que probamos con hexedit chall.png
+
+y nos da el png con la flag, es solamente ver los magic bytes
+
+un png siempre empieza asi
+
+flag{there_is_nothing_magical_about_magic_bytes}

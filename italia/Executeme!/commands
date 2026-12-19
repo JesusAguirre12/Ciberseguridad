@@ -1,0 +1,9 @@
+primero veamos no encontramos absolutamente nada con ghidra ni analizando con 
+
+readelf -S execute-me
+
+probamos con binwalk (binwalk -e archivo) y vemos un mp3 lo hacemos de vuelta sobre ese mp3 y tiene una imagen
+
+la cual es un qr y debemos escanear
+
+flag{b1nw4lk_i5_ur_fr13nd===}

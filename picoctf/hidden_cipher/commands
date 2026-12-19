@@ -1,0 +1,20 @@
+cuando un archivo dice statically linked no section header y probablemente stripped significa
+
+que no tiene tablas de secciones tipo .rodata .symtab y ghidra objdump y todas estas lo necesitan
+
+statistically linked hay funciones internas de C mezcladas
+
+es un packer, es la causa mas comun para este tipo de salidas
+
+se verifica con
+
+upx -d hiddencipher -o hiddencipher2
+
+esto nos da hiddencipher2 en donde ya podemos por fin ver el main, ignoren el hecho de que antes no
+sabia esto asi como ustedes y me toco perder media hora buscando main con los metodos que conocia
+
+despues revisandolo es un simple xor con la clave S3Cr3t asi que es solo eso 
+
+nc candy-mountain.picoctf.net 58796
+
+nos conectamos agarramos el hex de ahi y lo desencriptamos con decode.py

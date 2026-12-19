@@ -1,0 +1,4 @@
+simplemente lo que hacemos es simplemente probar todos los usuarios y contraseñas y enviarlos 
+como tenemos 15 minutos podemos simplemente probarlos uno por uno leyendo directamente de creds-dump.txt
+
+picoCTF{d0nt_r3u5e_cr3d3nt1als_204dfe14}

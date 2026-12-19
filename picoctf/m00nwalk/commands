@@ -1,0 +1,9 @@
+bueno es probable que se esconda un archivo en el audio por las frecuencias que no tienen sentido alguno realmente
+
+asiq usamos sstv para convertir las frecuencias a un archivo png
+
+python3 -c "import sstv; sstv.decode_from_wav('message.wav')[0].save('img.png')"
+
+la flag es 
+
+picocCTF{beep_boop_im_in_Space}

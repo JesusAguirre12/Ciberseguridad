@@ -1,0 +1,6 @@
+hacemos simplemente un grep pero pq el contenido de la flag siempre tiene guiones bajos 
+
+cat anthem.flag.txt | grep "_"   
+  THERE ARE NO MEN BUT ONLY THE GREAT _WE_,
+      we think that the men of academy{gr3p_15_@w3s0m3_c16b6693}
+                                                                 

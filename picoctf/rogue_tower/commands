@@ -1,0 +1,40 @@
+primero que nada al abrir wireshark vemos que hay un par de pibes que se andan enviando lo que parece base64
+
+asi imprimimos toda esa data
+
+tshark -r rogue_tower.pcap -Y "ip.src==10.100.97.10 && ip.dst==198.51.100.8" -T fields -e data
+
+como era de esperarse esta en hex, ahora lo intentamos de vuelta
+
+tshark -r rogue_tower.pcap -Y "ip.src==10.100.97.10 && ip.dst==198.51.100.8" -T fields -e data | xxd -r -p
+
+R1pUXnNjdkJFA1BEA2hTCltfaEUAQANLaFJWUwdSVgFTTg==
+
+nos da este base64 que al intentar decodificarlo no tiene ningun sentido asi que probablemente haya que aplicar un xor
+ahora que cosa podria ser ese xor revisemos TODOS los frames y veamos si encontramos algo
+
+en el ultimo protocolo vemos uno que dice
+
+UNAUTHORIZED-TEST-NETWORK PLMN=00101 CELLID=97605 
+y vemos que justo en el get con la misma ip de destino y de origen que envia el get y todos los fragmentos por post tiene 
+el CELLID de 97605
+
+GET /api/register HTTP/1.1
+Host: network.carrier.com
+User-Agent: MobileDevice/1.0 (IMSI:310410073710709; CELL:97605)
+Accept: */*
+Connection: close
+
+
+
+pero aun no sabemos cual es la key completa peeero sabemos que empieza por picoCTF{
+
+revisemos keyfinder.py por un segundo, hacemos el xor entre este prefijo de picoCTF{ y nos da la key que coincide con exactamente
+73710709
+que son los ultimos caracteres de:
+310410073710709
+
+asi que ya con la key que es esa podemos hacer el xor en decode.py
+
+ahora terminamos de decifrar todo el texto
+picoCTF{r0gu3_c3ll_t0w3r_aab7ef8d}

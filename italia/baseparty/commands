@@ -1,0 +1,8 @@
+no tengo comentarios sobre este problema pero la idea es identificar el tipo en cada paso y aca el comando jasjdsajda
+me refiero al tipo de encoding
+
+
+cat encoded.txt | xxd -r -p | base32 -d | base64 -d | xxd -r -p | base32 -d | base64 -d | xxd -r -p | base32 -d | base64 -d | xxd -r -p | base32 -d | base64 -d | xxd -r -p | base32 -d | base64 -d
+
+
+

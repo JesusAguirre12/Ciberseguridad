@@ -1,0 +1,7 @@
+aca tenemos que tener en cuenta que la pagina espera siempre un string pero que pasa si le pasamos un arreglo de la siguiente manera
+
+curl 'http://make-a-wish.challs.olicyber.it/?richiesta[]=hola'
+
+obtenemos la flag porque da error dado a que estaba esperando un string y recibio un array 
+
+flag{r3g3x_byp455_php_5tyl3}

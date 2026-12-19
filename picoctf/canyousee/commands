@@ -1,0 +1,5 @@
+vemos la imagen con exiftool y decodificamos esa url 
+
+echo "YWNhZGVteXtNRTc0RDQ3QV9ISUREM05fYWViZThjMGZ9Cg==" | base64 -d 
+
+y obtenemos la flag

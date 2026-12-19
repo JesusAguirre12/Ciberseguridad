@@ -1,0 +1,111 @@
+claramente analizando src.c queremos ver system strings en la posicion 2
+
+okey hagamos gdb al compilador 
+
+ahora viendolo bien con el src.c 
+
+nosotros tenemos 
+
+char frasi[10][64];
+
+y
+
+char system_strings[6][64];
+
+nosotros queremos ver como podemos hacer para acceder a system_strings[2] asi que revisamos el assembly con
+
+gdb ./instagram_generator
+run
+disassemble main 
+
+ahi vemos esto
+
+lea rax,[rbp-0x290]
+...
+mov ecx,0x50
+rep movs QWORD PTR [...]
+
+rep movs QWORD copia:
+
+0x50 QWORDs
+
+Cada QWORD son 8 bytes:
+
+0x50 × 8
+= 80 × 8
+= 640
+= 0x280
+
+por lo que esto es frasi y termina en 
+
+rbp - 0x290 + 0x280
+= rbp - 0x10
+
+
+
+lea rax,[rbp-0x410]
+mov ecx,0x30
+rep movs QWORD PTR [...]
+
+viendo eso
+
+0x30 × 8
+= 48 × 8
+= 384
+= 0x180
+
+por lo que es system strings
+
+y termina en
+
+rbp-0x410 + 0x180
+= rbp-0x290
+
+
+rbp-0x410 ┌─────────────────────┐
+           │ system_strings     │
+           │      384 bytes     │
+rbp-0x290 └─────────────────────┘
+           │ frasi               │
+           │      640 bytes      │
+rbp-0x010 └─────────────────────┘
+
+
+por lo que la estructura es esa
+
+
+veamos aca
+
+   0x00005555555553c4 <+388>:   lea    rdx,[rbp-0x290]
+   0x00005555555553cb <+395>:   mov    eax,DWORD PTR [rbp-0xc]
+   0x00005555555553ce <+398>:   cdqe
+   0x00005555555553d0 <+400>:   shl    rax,0x6
+   0x00005555555553d4 <+404>:   add    rdx,rax
+
+shl hace rax*64 y accede en rdx+rax el cual rax es un indice, asi que si rax fuese -4 -4*64 nos devolveria la posicion que queremos que seria la de 2 en system_strings
+
+Si index = 0:
+
+rbp-0x290 + 0×64
+= rbp-0x290
+
+Si index = 1:
+
+rbp-0x290 + 1×64
+= rbp-0x250
+
+Si index = -1:
+
+rbp-0x290 - 64
+= rbp-0x2d0
+
+Si index = -4:
+
+rbp-0x290 - 4×64
+= rbp-0x390
+
+Y anteriormente demostramos que:
+
+rbp-0x390 = system_strings[2]
+
+y eso se logra haciendo overflow con 65533

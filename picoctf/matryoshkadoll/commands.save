@@ -1,0 +1,19 @@
+simplemente lo que hacemos aqui es hacemos binwalk -e imagen 
+
+y vamos entrando en todos los directorios hasta que aparezca flag.txt que contiene la flag no hace falta descomprimir el zip pq ya binwalk nos lo hace por eso solo nos metemos en los directorios de base_image o algo asi
+y asi obtenemos la flag 
+
+ 2803  binwalk -e dolls.jpg
+ 2805  cd _dolls.jpg.extracted/
+ 2809  xdg-open 2_c.jpg
+ 2810  binwalk -e 2_c.jpg
+ 2812  cd _2_c.jpg.extracted
+ 2815  binwalk -e 3_c.jpg
+ 2816  cd _3_c.jpg.extracted
+ 2817  cd base_images
+ 2819  binwalk -e 4_c.jpg
+ 2820  cd _4_c.jpg.extracted
+ 2821  ls
+ 2822  cat flag.txt
+
+

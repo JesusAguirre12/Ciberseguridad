@@ -1,0 +1,4 @@
+simplemente nos pide enviar el byte 0xFF 3 veces consecutivas sin espacios asi que tenemos que usar pwntools bruhh
+es tan simple como eso
+
+picoCTF{3ff5_4_d4yz_b18c7339}

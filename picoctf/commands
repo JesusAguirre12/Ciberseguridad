@@ -1,0 +1,9 @@
+el audio es codigo morse utilicemos . / - y simplemente pasemos lo del audio a morse se puede hacer a mano
+.--/..../....-/--...
+..../....-/--.../....
+----./-----/-..
+.--/..---/-----/..-/----./..../--...
+
+el salto de linea lo ponemos cada vez que vemos una separacion sumamente larga y la flag nos queda
+
+picoCTF{WH47_H47H_90D_W20U9H7}

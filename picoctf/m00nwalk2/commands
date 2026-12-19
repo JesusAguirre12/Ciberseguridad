@@ -1,0 +1,34 @@
+primero que nada el tipo de modo que vamos a usar depende de la duracion aproximada aunque aca es como descubrimos todos los archivos
+
+primero el message.wav
+
+python3 -c "import sstv; sstv.decode_from_wav('message.wav')[0].save('transmission.png')"
+
+clue1
+python3 -c "import sstv; sstv.decode_from_wav('clue1.wav',mode=sstv.Mode.MARTIN_1)[0].save('clue1.png')"
+
+clue2
+python3 -c "import sstv; sstv.decode_from_wav('clue2.wav',mode=sstv.Mode.SCOTTIE_1)[0].save('clue2.png')"
+
+clue3
+python3 -c "import sstv; sstv.decode_from_wav('clue3.wav',mode=sstv.Mode.SCOTTIE_1)[0].save('clue3.png')"
+
+----------------------------------------------------------------------------------------------------------
+
+paremos aca un toque sstv y pysstv tienen problemas al calibrarlas correctamente
+
+asi que hay que usar un visor
+ 
+ahora queremos ver si las clues nos dicen algo
+
+la verdad esto se trata un poco de probar y esta siendo medio molesto asi que mediante wine vamos a usar rx-sstv para resolver este ejercicio mediante
+wine RX-SSTV.exe
+
+no me funciono wine pq mi compu es una mierda asi que habra que ver con qsstv
+
+despues de una hora intentando algo dice que la password es hidden_stegosaurus y esto me acuerda a steghide
+asi que hacemos steghide extract -sf message.wav -p hidden_stegosaurus
+
+bueno realmente asi se obtiene la flag pero recomiendo usar RX-SSTV peero en windows plss
+
+disculpen que este todo re enredado pero es que tuve muchos problemas y pase 3h arreglando mi compu

@@ -1,0 +1,11 @@
+la vulnerabilidad por aca es de type juggling
+
+$f = $FLAG.$s;
+
+
+ahi cuando concatena s que es el string q nosotros mandamos con la flag se requiere q sea un string, en cambio como enviamos un arreglo vacio ahora lo que sea que almacene $f no
+va a ser el contenido de flag debido a q concatenamos un arreglo con un string y nada aca esta el payload
+
+curl -X POST -d "input[]=" http://soundofsilence.challs.olicyber.it
+
+

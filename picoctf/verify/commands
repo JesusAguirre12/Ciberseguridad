@@ -1,0 +1,7 @@
+for file in ./files/*; do
+    ./decrypt.sh "$file"
+done
+
+simplemente haciendo esto lo probamos sobre todos los archivos y obtenemos la flag
+
+academy{trust_but_verify_4950da4a}
